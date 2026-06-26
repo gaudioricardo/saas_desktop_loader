@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'">
+  <title>rest</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div id="preloader">
+    <span id="slow-warning">Internet lenta</span>
+  </div>
+
+  <div id="error-screen">
+    <div class="error-content">
+      <p class="error-msg">Sem conexão com o servidor.</p>
+      <button id="retry-btn" onclick="retryLoad()">Tentar novamente</button>
+    </div>
+  </div>
+
+  <webview
+    id="app-view"
+    src="https://rest.wisa.company"
+    allowpopups
+    partition="persist:rest"
+  ></webview>
+
+  <script>
+    const view      = document.getElementById('app-view');
+    const preloader = document.getElementById('preloader');
+    const errorScr  = document.getElementById('error-screen');
+    const warning   = document.getElementById('slow-warning');
+
+    let slowTimer = setTimeout(function () {
+      warning.classList.add('visible');
+    }, 15000);
+
+    function showApp() {
+      clearTimeout(slowTimer);
+      preloader.classList.add('hidden');
+      view.classList.add('visible');
+    }
+
+    function showError() {
+      clearTimeout(slowTimer);
+      preloader.classList.add('hidden');
+      errorScr.classList.add('visible');
+    }
+
+    function retryLoad() {
+      preloader.classList.remove('hidden');
+      warning.classList.remove('visible');
+      errorScr.classList.remove('visible');
+      view.classList.remove('visible');
+      slowTimer = setTimeout(function () {
+        warning.classList.add('visible');
+      }, 15000);
+      view.src = 'https://rest.wisa.company';
+    }
+
+    view.addEventListener('did-finish-load', showApp);
+
+    view.addEventListener('did-fail-load', function (e) {
+      if (e.errorCode === -3) return;
+      showError();
+    });
+  </script>
+
+</body>
+</html>

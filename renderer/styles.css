@@ -1,0 +1,116 @@
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui,
+               'Helvetica Neue', Arial, sans-serif;
+  background: #ffffff;
+}
+
+/* ─── Preloader (tela branca) ────────────────────────────────────── */
+
+#preloader {
+  position: fixed;
+  inset: 0;
+  background: #ffffff;
+  z-index: 200;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+#preloader.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ─── Aviso de internet lenta ────────────────────────────────────── */
+
+#slow-warning {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  font-weight: 500;
+  color: #cc0000;
+  letter-spacing: 0.2px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  white-space: nowrap;
+  user-select: none;
+}
+
+#slow-warning.visible {
+  opacity: 1;
+}
+
+/* ─── Tela de erro de conexão ────────────────────────────────────── */
+
+#error-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  z-index: 190;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+#error-screen.visible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.error-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.error-msg {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+#retry-btn {
+  padding: 9px 26px;
+  border: none;
+  border-radius: 8px;
+  background: #111111;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+#retry-btn:hover  { background: #333333; }
+#retry-btn:active { transform: scale(0.97); }
+
+/* ─── WebView ────────────────────────────────────────────────────── */
+
+#app-view {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+#app-view.visible {
+  opacity: 1;
+  pointer-events: all;
+}
