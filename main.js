@@ -1,7 +1,7 @@
 const { app, BrowserWindow, Menu, dialog, shell } = require('electron');
 const path = require('path');
 
-function buildMenu() {
+function buildMenu(win) {
   return Menu.buildFromTemplate([
     {
       label: 'Sobre',
@@ -19,8 +19,6 @@ function buildMenu() {
 }
 
 function createWindow() {
-  Menu.setApplicationMenu(buildMenu());
-
   const win = new BrowserWindow({
     width: 1280,
     height: 800,
@@ -44,6 +42,8 @@ function createWindow() {
     win.focus();
   });
 
+  Menu.setApplicationMenu(buildMenu(win));
+
   win.webContents.setWindowOpenHandler(({ url }) => {
     shell.openExternal(url);
     return { action: 'deny' };
@@ -51,6 +51,10 @@ function createWindow() {
 }
 
 app.whenReady().then(createWindow);
+
+app.on('browser-window-created', (_, window) => {
+  window.setIcon(path.join(__dirname, 'assets', 'icon.ico'));
+});
 
 app.on('window-all-closed', () => {
   app.quit();
